@@ -98,7 +98,7 @@ class Addresses {
                 )
             } catch (e: NumberParseException) {
                 val defaultRegion = getDefaultRegion(context)
-                if (e.errorType == NumberParseException.ErrorType.INVALID_COUNTRY_CODE) {
+                if (defaultRegion != 0 && e.errorType == NumberParseException.ErrorType.INVALID_COUNTRY_CODE) {
                     address = address.replace("%2B".toRegex(), "+")
                         .replace("-".toRegex(), "")
                         .replace("%20".toRegex(), "")
