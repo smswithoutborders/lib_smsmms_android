@@ -44,6 +44,13 @@ class Addresses {
         value
     }
 
+    val getFullE164AddressAsByteArray: ByteArray by lazy {
+        val address = getAddress
+        if (dialingCode == -1L)
+            address.encodeToByteArray()
+        else "$dialingCode$address".encodeToByteArray()
+    }
+
     val getFullE164Address: String by lazy {
         val address = getAddress
         if (dialingCode == -1L)
