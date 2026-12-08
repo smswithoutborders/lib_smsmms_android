@@ -51,33 +51,6 @@ enum class ConversationType(val value: Int) {
     NORMAL_TIMESTAMP(5),
 }
 
-@Preview(showBackground = true)
-@Composable
-private fun ConversationIsKey(isReceived: Boolean = false) {
-    Column(
-        modifier = Modifier
-        .fillMaxWidth(),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        if(isReceived) {
-            Text(
-                text=stringResource(R.string.secure_communications_request_received),
-                style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.padding(24.dp),
-//                color = colorResource(R.color.md_theme_secondary)
-            )
-        } else {
-            Text(
-                text=stringResource(R.string.secure_communication_requested),
-                style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.padding(24.dp),
-//                color = colorResource(R.color.md_theme_secondary)
-            )
-        }
-    }
-}
-
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
