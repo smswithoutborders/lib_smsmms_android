@@ -7,10 +7,9 @@ import android.content.Context
 import android.content.Intent
 import android.provider.Telephony
 import android.widget.Toast
-import androidx.core.net.toUri
 import com.afkanerd.smswithoutborders_libsmsmms.extensions.context.getDatabase
 import com.afkanerd.lib_smsmms_android.R
-import com.afkanerd.smswithoutborders_libsmsmms.extensions.context.NotificationTxType
+import com.afkanerd.smswithoutborders_libsmsmms.extensions.context.IncomingSmsType
 import com.afkanerd.smswithoutborders_libsmsmms.extensions.context.sendNotificationBroadcast
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -42,7 +41,7 @@ class MmsSentReceiverImpl: BroadcastReceiver() {
 
                     if(conversation.sms?.status == Telephony.Sms.STATUS_FAILED)
                         context.sendNotificationBroadcast(
-                            conversation, type = NotificationTxType.MMS)
+                            conversation, type = IncomingSmsType.MMS)
                 }
         }
     }

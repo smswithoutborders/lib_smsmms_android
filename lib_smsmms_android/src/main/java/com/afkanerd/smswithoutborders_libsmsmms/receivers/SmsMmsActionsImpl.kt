@@ -5,8 +5,7 @@ import android.content.Context
 import android.content.Intent
 import androidx.core.app.RemoteInput
 import com.afkanerd.smswithoutborders_libsmsmms.data.Addresses
-import com.afkanerd.smswithoutborders_libsmsmms.data.SmsManager
-import com.afkanerd.smswithoutborders_libsmsmms.extensions.context.NotificationTxType
+import com.afkanerd.smswithoutborders_libsmsmms.extensions.context.IncomingSmsType
 import com.afkanerd.smswithoutborders_libsmsmms.extensions.context.cancelNotification
 import com.afkanerd.smswithoutborders_libsmsmms.extensions.context.getCustomizationProperties
 import com.afkanerd.smswithoutborders_libsmsmms.extensions.context.getDatabase
@@ -78,7 +77,7 @@ class SmsMmsActionsImpl : BroadcastReceiver() {
                                 ){ conversation ->
                                     conversation?.let {
                                         context.sendNotificationBroadcast(
-                                            conversation, self=true, type = NotificationTxType.TEXT)
+                                            conversation, self=true, type = IncomingSmsType.TEXT)
                                     }
                                 }
                             } catch(e: Exception) {

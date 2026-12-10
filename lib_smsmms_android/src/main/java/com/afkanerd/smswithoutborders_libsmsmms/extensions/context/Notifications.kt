@@ -408,7 +408,7 @@ fun Context.cancelNotification(threadId: Int) {
     NotificationManagerCompat.from(this).cancel(threadId)
 }
 
-enum class NotificationTxType {
+enum class IncomingSmsType {
     TEXT,
     DATA,
     MMS,
@@ -416,7 +416,7 @@ enum class NotificationTxType {
 
 fun Context.sendNotificationBroadcast(
     conversation: Conversations,
-    type: NotificationTxType,
+    type: IncomingSmsType,
     self: Boolean = false,
 ) {
     sendBroadcast(Intent(SMS_SENT_BROADCAST_INTENT_LIB).apply{

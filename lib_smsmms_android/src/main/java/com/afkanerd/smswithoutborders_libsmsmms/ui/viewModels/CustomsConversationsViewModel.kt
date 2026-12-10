@@ -3,10 +3,13 @@ package com.afkanerd.smswithoutborders_libsmsmms.ui.viewModels
 import android.content.Context
 import android.os.Bundle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.afkanerd.smswithoutborders_libsmsmms.data.Addresses
 import com.afkanerd.smswithoutborders_libsmsmms.data.entities.Conversations
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 
 open class CustomsConversationsViewModel : ViewModel() {
     private var _rememberMenuExpanded = MutableStateFlow(false)
@@ -55,5 +58,29 @@ open class CustomsConversationsViewModel : ViewModel() {
 
     fun setIsSecured(state: Boolean) {
         _isSecured.value = state
+    }
+
+    open fun sendSms(
+        context: Context,
+        text: String,
+        address: Addresses,
+        subscriptionId: Long,
+        threadId: Int,
+        data: ByteArray?,
+        bundle: Bundle? = null,
+        callback: (Conversations?) -> Unit
+    ){
+        viewModelScope.launch(Dispatchers.IO) {
+            val conversationsViewModel = ConversationsViewModel()
+            conversationsViewModel.sendSms(
+                context = context,
+                text = text,
+                address = address,
+                subscriptionId = subscriptionId,
+                threadId = threadId,
+                data = data,
+                callback = callback
+            )
+        }
     }
 }

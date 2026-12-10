@@ -6,7 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.provider.Telephony
 import com.afkanerd.smswithoutborders_libsmsmms.data.SmsManager
-import com.afkanerd.smswithoutborders_libsmsmms.extensions.context.NotificationTxType
+import com.afkanerd.smswithoutborders_libsmsmms.extensions.context.IncomingSmsType
 import com.afkanerd.smswithoutborders_libsmsmms.extensions.context.getDatabase
 import com.afkanerd.smswithoutborders_libsmsmms.extensions.context.sendNotificationBroadcast
 import kotlinx.coroutines.CoroutineScope
@@ -25,7 +25,7 @@ class SmsDataReceivedReceiver : BroadcastReceiver() {
                     val conversation = SmsManager(context).registerIncomingSms(intent, true)
                     context.getDatabase().threadsDao()?.get(conversation.sms?.thread_id!!)?.let {
                         if(!it.isMute) context.sendNotificationBroadcast(
-                            conversation, type = NotificationTxType.DATA)
+                            conversation, type = IncomingSmsType.DATA)
                     }
                 }
             }

@@ -7,7 +7,7 @@ import android.content.Intent
 import android.provider.Telephony
 import androidx.core.net.toUri
 import com.afkanerd.smswithoutborders_libsmsmms.data.SmsManager
-import com.afkanerd.smswithoutborders_libsmsmms.extensions.context.NotificationTxType
+import com.afkanerd.smswithoutborders_libsmsmms.extensions.context.IncomingSmsType
 import com.afkanerd.smswithoutborders_libsmsmms.extensions.context.getDatabase
 import com.afkanerd.smswithoutborders_libsmsmms.extensions.context.isSecondaryUser
 import com.afkanerd.smswithoutborders_libsmsmms.extensions.context.sendNotificationBroadcast
@@ -39,7 +39,7 @@ class SmsTextReceivedReceiver : BroadcastReceiver() {
                         val conversation = smsManager.registerIncomingSms(intent)
                         context.getDatabase().threadsDao()?.get(conversation.sms?.thread_id!!)?.let {
                             if(!it.isMute) context.sendNotificationBroadcast(
-                                conversation, type = NotificationTxType.TEXT)
+                                conversation, type = IncomingSmsType.TEXT)
                         }
                     }
                 }
@@ -66,7 +66,7 @@ class SmsTextReceivedReceiver : BroadcastReceiver() {
                                     context.sendNotificationBroadcast(
                                         conversation,
                                         if(intent.action == SMS_SENT_BROADCAST_INTENT)
-                                            NotificationTxType.TEXT else NotificationTxType.DATA
+                                            IncomingSmsType.TEXT else IncomingSmsType.DATA
                                     )
                             } catch(e: Exception) {
                                 e.printStackTrace()
@@ -95,7 +95,7 @@ class SmsTextReceivedReceiver : BroadcastReceiver() {
                                     context.sendNotificationBroadcast(
                                         conversation,
                                         if(intent.action == SMS_DELIVERED_BROADCAST_INTENT)
-                                            NotificationTxType.TEXT else NotificationTxType.DATA
+                                            IncomingSmsType.TEXT else IncomingSmsType.DATA
                                     )
                             } catch(e: Exception) {
                                 e.printStackTrace()

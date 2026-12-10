@@ -573,15 +573,27 @@ fun ConversationsMainLayout(
                             typingText = ""
                         },
                         smsSendCallback = {
-                            conversationsViewModel.sendSms(
-                                context,
-                                text = typingText,
-                                address = addresses,
-                                subscriptionId = subscriptionId,
-                                threadId = threadId,
-                                data = null,
-                                bundle = null
-                            ){}
+                            if (customsConversationsViewModel != null) {
+                                customsConversationsViewModel.sendSms(
+                                    context,
+                                    text = typingText,
+                                    address = addresses,
+                                    subscriptionId = subscriptionId,
+                                    threadId = threadId,
+                                    data = null,
+                                    bundle = null
+                                ){}
+                            } else {
+                                conversationsViewModel.sendSms(
+                                    context,
+                                    text = typingText,
+                                    address = addresses,
+                                    subscriptionId = subscriptionId,
+                                    threadId = threadId,
+                                    data = null,
+                                    bundle = null
+                                ){}
+                            }
                             typingText = ""
                         },
                         imageUri = imageUri
