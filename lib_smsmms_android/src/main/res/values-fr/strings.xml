@@ -160,6 +160,15 @@
     <string name="conversations_menu_unblock">Débloquer</string>
     <string name="conversations_menu_block_toast">Contact bloqué avec succès</string>
     <string name="conversation_menu_mute">Muets</string>
+    <string name="contact_notification_sound">Son de notification</string>
+    <string name="contact_sound_settings">Ce son s’applique à tous les numéros enregistrés pour ce contact.</string>
+    <string name="sender_sound_settings">Ce son s’applique uniquement aux messages de cet expéditeur.</string>
+    <string name="contact_sound_hint">Sélectionnez « Son » dans les paramètres de notification d’Android.</string>
+    <string name="contact_sound_choose">Choisir un son</string>
+    <string name="contact_sound_default">Son par défaut</string>
+    <string name="contact_sound_channel">Messages · %1$s</string>
+    <string name="contact_sound_unavailable">Impossible d’ouvrir les paramètres de son.</string>
+    <string name="contact_sound_disabled">Activez d’abord les notifications des messages entrants.</string>
     <string name="conversation_menu_muted">Le contact est désormais désactivé !</string>
     <string name="conversation_menu_unmute">Unmute</string>
     <string name="conversation_menu_unmuted">Le contact est désormais réactivé !</string>

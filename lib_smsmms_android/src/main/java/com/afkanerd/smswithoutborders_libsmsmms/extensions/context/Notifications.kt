@@ -42,7 +42,8 @@ fun Context.notify(
     )
 
     val address = conversation.sms!!.address!!
-    val contactName = retrieveContactName(address)
+    val contact = lookupMessageContact(address)
+    val contactName = contact?.name
 
     val user = Person.Builder()
         .setName(resources.getString(R.string.notification_title_reply_you))
@@ -120,12 +121,8 @@ fun Context.notify(
 
         val context = this@notify
 
-        // Before issuing the notification, let's create the notification channel.
-        NotificationsInitializer.create(context) // Create channel if not exist
-        // Android 8 (Oreo) and above requires that notifications have known notification channels.
-        // This is offers the user lots of control, for example, with setting different tones for different contacts.
-        // For now, we only group all notifications into the exact same category (a.k.a channel).
-        builder.setChannelId(context.getString(R.string.incoming_messages_channel_id))
+        val manager = NotificationsInitializer.create(context)
+        context.contactSoundFor(address, contact?.lookupKey).applyTo(builder, manager)
 
         // notificationId is a unique int for each notification that you must define.
         notify(conversation.sms?.thread_id ?: 0, builder.build())

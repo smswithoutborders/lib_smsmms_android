@@ -206,6 +206,15 @@
     <string name="conversation_menu_block">Zablokuj</string>
     <string name="conversation_menu_export">Eksportuj</string>
     <string name="conversation_menu_mute">Wyłącz dźwięk</string>
+    <string name="contact_notification_sound">Dźwięk powiadomień</string>
+    <string name="contact_sound_settings">Ten dźwięk dotyczy wszystkich numerów zapisanych w tym kontakcie.</string>
+    <string name="sender_sound_settings">Ten dźwięk dotyczy tylko wiadomości od tego nadawcy.</string>
+    <string name="contact_sound_hint">W ustawieniach powiadomień Androida wybierz „Dźwięk”.</string>
+    <string name="contact_sound_choose">Wybierz dźwięk</string>
+    <string name="contact_sound_default">Użyj domyślnego</string>
+    <string name="contact_sound_channel">Wiadomości · %1$s</string>
+    <string name="contact_sound_unavailable">Nie udało się otworzyć ustawień dźwięku.</string>
+    <string name="contact_sound_disabled">Najpierw włącz powiadomienia o przychodzących wiadomościach.</string>
     <string name="conversation_menu_muted_label">Wyłączony dźwięk</string>
     <string name="conversation_menu_unmute">Włącz dźwięk</string>
     <string name="conversation_menu_muted">Kontakt jest teraz wyciszony!</string>

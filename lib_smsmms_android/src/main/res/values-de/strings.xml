@@ -162,6 +162,15 @@
     <string name="conversation_menu_block">Blockieren</string>
     <string name="conversation_menu_export">Exportieren</string>
     <string name="conversation_menu_mute">Stummschalten</string>
+    <string name="contact_notification_sound">Benachrichtigungston</string>
+    <string name="contact_sound_settings">Dieser Ton gilt für alle unter diesem Kontakt gespeicherten Nummern.</string>
+    <string name="sender_sound_settings">Dieser Ton gilt nur für Nachrichten von diesem Absender.</string>
+    <string name="contact_sound_hint">Wähle in den Android-Benachrichtigungseinstellungen „Ton“ aus.</string>
+    <string name="contact_sound_choose">Ton auswählen</string>
+    <string name="contact_sound_default">Standard verwenden</string>
+    <string name="contact_sound_channel">Nachrichten · %1$s</string>
+    <string name="contact_sound_unavailable">Die Toneinstellungen konnten nicht geöffnet werden.</string>
+    <string name="contact_sound_disabled">Aktiviere zuerst die Benachrichtigungen für eingehende Nachrichten.</string>
     <string name="conversation_menu_muted_label">Stummgeschaltet</string>
     <string name="conversation_menu_unmute">Stummschaltung aufheben</string>
     <string name="conversation_menu_muted">Kontakt ist jetzt stummgeschaltet!</string>

@@ -6,29 +6,31 @@ import android.net.Uri
 import android.provider.ContactsContract
 import androidx.core.database.getStringOrNull
 
-fun Context.retrieveContactName(phoneNumber: String): String? {
+fun Context.retrieveContactName(phoneNumber: String): String? =
+    lookupMessageContact(phoneNumber)?.name
+
+internal data class MessageContact(val name: String?, val lookupKey: String?)
+
+internal fun Context.lookupMessageContact(phoneNumber: String): MessageContact? {
     val uri = Uri.withAppendedPath(
         ContactsContract.PhoneLookup.CONTENT_FILTER_URI,
         Uri.encode(phoneNumber)
     )
-    val cursor = contentResolver.query(
-        uri,
-        arrayOf<String>(ContactsContract.PhoneLookup.DISPLAY_NAME),
-        null,
-        null, null
-    )
-
-    if (cursor == null) return null
-
-    cursor.use { cursor ->
-        if (cursor.moveToFirst()) {
-            val displayNameIndex =
-                cursor.getColumnIndexOrThrow(ContactsContract.PhoneLookup.DISPLAY_NAME)
-            return cursor.getString(displayNameIndex)
-        }
+    val columns = arrayOf(ContactsContract.PhoneLookup.DISPLAY_NAME, ContactsContract.PhoneLookup.LOOKUP_KEY)
+    val cursor = try {
+        contentResolver.query(uri, columns, null, null, null)
+    } catch (_: SecurityException) {
+        // Contact access is optional. Continue to distinguish unsaved senders.
+        return null
     }
-
-    return null
+    return cursor?.use {
+        if (!it.moveToFirst()) return null
+        val key = it.getColumnIndex(ContactsContract.PhoneLookup.LOOKUP_KEY)
+        MessageContact(
+            it.getStringOrNull(it.getColumnIndexOrThrow(ContactsContract.PhoneLookup.DISPLAY_NAME)),
+            if (key >= 0) it.getStringOrNull(key) else null
+        )
+    }
 }
 
 fun Context.retrieveContactPhoto(phoneNumber: String?): String? {

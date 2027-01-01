@@ -196,6 +196,15 @@
     <string name="conversation_menu_block">Block</string>
     <string name="conversation_menu_export">Export</string>
     <string name="conversation_menu_mute">Mute</string>
+    <string name="contact_notification_sound">Notification sound</string>
+    <string name="contact_sound_settings">This sound applies to all numbers saved under this contact.</string>
+    <string name="sender_sound_settings">This sound applies only to messages from this sender.</string>
+    <string name="contact_sound_hint">Select Sound in Android notification settings.</string>
+    <string name="contact_sound_choose">Choose sound</string>
+    <string name="contact_sound_default">Use default</string>
+    <string name="contact_sound_channel">Messages · %1$s</string>
+    <string name="contact_sound_unavailable">Could not open sound settings.</string>
+    <string name="contact_sound_disabled">Turn on incoming message notifications first.</string>
     <string name="conversation_menu_muted_label">Muted</string>
     <string name="conversation_menu_unmute">Unmute</string>
     <string name="conversation_menu_muted">Contact is now muted!</string>

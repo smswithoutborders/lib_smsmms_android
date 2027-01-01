@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -159,6 +160,7 @@ fun ConversationDropDown(
     onDropDownCloseCallback: () -> Unit,
 ) {
     var rememberDeleteAlert by remember { mutableStateOf(false) }
+    var showSoundSettings by rememberSaveable(address) { mutableStateOf(false) }
 
     ConversationsMainDropDownMenu(
         expanded = expanded,
@@ -204,9 +206,22 @@ fun ConversationDropDown(
             }
             conversationsViewModel.toggleIsMute()
         },
-        customMenuCallbacks = customMenuItems,
+        customMenuCallbacks = { close ->
+            customMenuItems?.invoke(close)
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.contact_notification_sound)) },
+                onClick = {
+                    onDropDownCloseCallback()
+                    showSoundSettings = true
+                }
+            )
+        },
         dismissCallback = onDropDownCloseCallback
     )
+
+    if (showSoundSettings) {
+        ContactSoundDialog(address) { showSoundSettings = false }
+    }
 
     if(rememberDeleteAlert) {
         DeleteConfirmationAlert(
