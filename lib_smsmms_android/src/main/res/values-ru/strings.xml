@@ -151,6 +151,15 @@
     <string name="conversation_menu_block">Блокировать</string>
     <string name="conversation_menu_export">Экспортировать</string>
     <string name="conversation_menu_mute">Заглушить</string>
+    <string name="contact_notification_sound">Звук уведомлений</string>
+    <string name="contact_sound_settings">Этот звук будет использоваться для всех номеров этого контакта.</string>
+    <string name="sender_sound_settings">Этот звук будет использоваться только для сообщений от этого отправителя.</string>
+    <string name="contact_sound_hint">Выберите «Звук» в настройках уведомлений Android.</string>
+    <string name="contact_sound_choose">Выбрать звук</string>
+    <string name="contact_sound_default">По умолчанию</string>
+    <string name="contact_sound_channel">Сообщения · %1$s</string>
+    <string name="contact_sound_unavailable">Не удалось открыть настройки звука.</string>
+    <string name="contact_sound_disabled">Сначала включите уведомления о входящих сообщениях.</string>
     <string name="conversation_menu_muted_label">Заглушено</string>
     <string name="conversation_menu_unmute">Разглушить</string>
     <string name="conversation_menu_muted">Контакт теперь заглушён!</string>
