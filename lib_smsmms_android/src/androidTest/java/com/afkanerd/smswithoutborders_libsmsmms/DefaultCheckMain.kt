@@ -1,9 +1,11 @@
 package com.afkanerd.smswithoutborders_libsmsmms
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.afkanerd.lib_smsmms_android.R
 import com.afkanerd.smswithoutborders_libsmsmms.ui.DefaultCheckMain
 import org.junit.Rule
 import org.junit.Test
@@ -18,7 +20,7 @@ class DefaultCheckMainTest {
     @Test
     fun clickSetDefaultButton() {
         composeTestRule.setContent {
-            DefaultCheckMain()
+            DefaultCheckMain(appName = stringResource(R.string.app_name))
         }
 
         composeTestRule
